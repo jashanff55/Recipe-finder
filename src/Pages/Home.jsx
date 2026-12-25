@@ -1,13 +1,15 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import RecipeCard from "../Components/RecipeCard"
+import useLoading from '../hooks/Loading';
 
 function Home() {
 
   const [recipes, setRecipes] = useState([])
   const [total, setTotal] = useState(0)
   const [errorMsg, setErrorMsg] = useState("")
-  const [loading, setLoading] = useState(true)
+  // const [loading, setLoading] = useState(true)
+  const {loading , stopLoading ,startLoading} = useLoading()
   const [searchQuery, setsearchQuery] = useState("")
 
 
@@ -24,7 +26,7 @@ function Home() {
     } catch (error) {
       setErrorMsg("please try again later")
     }
-    setLoading(false)
+    stopLoading()
   }
 
   useEffect(() => {
